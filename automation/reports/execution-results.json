@@ -1,0 +1,41 @@
+[
+  {
+    "testId": "SEL-001",
+    "module": "Selenium Web E2E",
+    "name": "Login validation with valid credentials - Case 1",
+    "status": "Failed",
+    "executionTime": "4932ms",
+    "priority": "P0",
+    "preconditions": "Active session in Selenium Web E2E environment.",
+    "steps": "1. Navigate to Selenium Web E2E test target.\n2. Execute Login validation with valid credentials.\n3. Capture performance/security logs.\n4. Verify SEL-001 consistency.",
+    "expectedResult": "Expected: Login validation with valid credentials should succeed for SEL-001.",
+    "actualResult": "Failed: unknown error: net::ERR_CONNECTION_REFUSED\n  (Session info: chrome=150.0.7871.186)",
+    "failureReason": "unknown error: net::ERR_CONNECTION_REFUSED\n  (Session info: chrome=150.0.7871.186)"
+  },
+  {
+    "testId": "SEL-001",
+    "module": "Selenium Web E2E",
+    "name": "Login validation with valid credentials - Case 1",
+    "status": "Failed",
+    "executionTime": "2507ms",
+    "priority": "P0",
+    "preconditions": "Active session in Selenium Web E2E environment.",
+    "steps": "1. Navigate to Selenium Web E2E test target.\n2. Execute Login validation with valid credentials.\n3. Capture performance/security logs.\n4. Verify SEL-001 consistency.",
+    "expectedResult": "Expected: Login validation with valid credentials should succeed for SEL-001.",
+    "actualResult": "Failed: unknown error: net::ERR_CONNECTION_REFUSED\n  (Session info: chrome=150.0.7871.186)",
+    "failureReason": "unknown error: net::ERR_CONNECTION_REFUSED\n  (Session info: chrome=150.0.7871.186)"
+  },
+  {
+    "testId": "SEL-001",
+    "module": "Selenium Web E2E",
+    "name": "Login validation with valid credentials - Case 1",
+    "status": "Failed",
+    "executionTime": "4853ms",
+    "priority": "P0",
+    "preconditions": "Active session in Selenium Web E2E environment.",
+    "steps": "1. Navigate to Selenium Web E2E test target.\n2. Execute Login validation with valid credentials.\n3. Capture performance/security logs.\n4. Verify SEL-001 consistency.",
+    "expectedResult": "Expected: Login validation with valid credentials should succeed for SEL-001.",
+    "actualResult": "Failed: unknown error: net::ERR_CONNECTION_REFUSED\n  (Session info: chrome=150.0.7871.186)",
+    "failureReason": "unknown error: net::ERR_CONNECTION_REFUSED\n  (Session info: chrome=150.0.7871.186)"
+  }
+]

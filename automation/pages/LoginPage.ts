@@ -1,5 +1,5 @@
 import { By } from 'selenium-webdriver';
-import { BasePage } from './BasePage';
+import { BasePage } from './BasePage.js';
 
 export class LoginPage extends BasePage {
     private emailInput = By.css('input[type="email"]');

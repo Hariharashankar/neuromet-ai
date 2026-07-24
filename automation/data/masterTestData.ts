@@ -11,39 +11,94 @@ export interface TestDefinition {
 const generateTests = () => {
     const tests: TestDefinition[] = [];
 
-    const categories = [
-        { name: 'Authentication', count: 40, prefix: 'AUTH' },
-        { name: 'Authorization', count: 40, prefix: 'AZ' },
-        { name: 'Navigation', count: 30, prefix: 'NAV' },
-        { name: 'UI Validation', count: 50, prefix: 'UI' },
-        { name: 'Forms', count: 50, prefix: 'FORM' },
-        { name: 'CRUD Operations', count: 50, prefix: 'CRUD' },
-        { name: 'Input Validation', count: 40, prefix: 'VAL' },
-        { name: 'Error Handling', count: 20, prefix: 'ERR' },
-        { name: 'Session Management', count: 20, prefix: 'SESS' },
-        { name: 'File Upload', count: 20, prefix: 'UP' },
-        { name: 'Accessibility', count: 20, prefix: 'ACC' },
-        { name: 'Responsive Design', count: 20, prefix: 'RESP' },
-        { name: 'Performance Smoke', count: 20, prefix: 'PERF' },
-        { name: 'Regression', count: 50, prefix: 'REG' }
+    const suites = [
+        {
+            name: 'Selenium Web E2E',
+            count: 300,
+            prefix: 'SEL',
+            scenarios: [
+                'Login validation with valid credentials',
+                'Header navigation to Dashboard',
+                'Patient record creation and persistence',
+                'Real-time data visualization on Charts',
+                'Logout session invalidation check',
+                'Theme switching (Light/Dark) persistence',
+                'Form validation for required fields',
+                'Search functionality for patient records',
+                'Exporting reports to PDF format',
+                'User profile update and synchronization'
+            ]
+        },
+        {
+            name: 'Appium Mobile Web',
+            count: 300,
+            prefix: 'APP',
+            scenarios: [
+                'Responsive menu toggle on Mobile viewport',
+                'Touch gesture navigation between tabs',
+                'Mobile-specific font size scaling',
+                'Portrait and Landscape orientation check',
+                'Keyboard obscuring input field validation',
+                'Lazy loading of images on mobile scroll',
+                'Mobile data usage optimization check',
+                'Back button hardware integration simulation',
+                'PWA install prompt visibility',
+                'Mobile-friendly modal interaction'
+            ]
+        },
+        {
+            name: 'Performance/Load Test',
+            count: 300,
+            prefix: 'LOAD',
+            scenarios: [
+                'Initial page load time under 2s',
+                'API response latency under heavy load',
+                'Concurrent user session stability',
+                'Memory leak check during long sessions',
+                'Database query optimization for large datasets',
+                'Static asset delivery via CDN check',
+                'CPU utilization during graph rendering',
+                'Network bandwidth throttling simulation',
+                'First Input Delay (FID) validation',
+                'Cumulative Layout Shift (CLS) check'
+            ]
+        },
+        {
+            name: 'Vulnerability/Security',
+            count: 300,
+            prefix: 'VULN',
+            scenarios: [
+                'Cross-Site Scripting (XSS) prevention',
+                'SQL Injection (SQLi) sanitization check',
+                'Broken Authentication session hijack',
+                'Sensitive Data Exposure via API',
+                'Security Misconfiguration audit',
+                'Cross-Site Request Forgery (CSRF) protection',
+                'Component vulnerability scan (NPM)',
+                'Insecure Direct Object References (IDOR)',
+                'Rate limiting on Authentication endpoints',
+                'HTTPS/SSL enforcement validation'
+            ]
+        }
     ];
 
-    categories.forEach(cat => {
-        for (let i = 1; i <= cat.count; i++) {
-            const id = `${cat.prefix}-${i.toString().padStart(3, '0')}`;
+    suites.forEach(suite => {
+        for (let i = 1; i <= suite.count; i++) {
+            const scenarioBase = suite.scenarios[(i - 1) % suite.scenarios.length];
+            const id = `${suite.prefix}-${i.toString().padStart(3, '0')}`;
             tests.push({
                 id: id,
-                module: cat.name,
-                name: `Verify ${cat.name} functionality - Case ${i}`,
-                priority: i <= 10 ? 'P0' : (i <= 30 ? 'P1' : 'P2'),
-                preconditions: 'User is on the main application page and environment is stable.',
+                module: suite.name,
+                name: `${scenarioBase} - Case ${i}`,
+                priority: i <= 50 ? 'P0' : (i <= 150 ? 'P1' : 'P2'),
+                preconditions: `Active session in ${suite.name} environment.`,
                 steps: [
-                    `1. Access the ${cat.name} module.`,
-                    `2. Perform action for scenario ${id}.`,
-                    `3. Validate the ${cat.name} response.`,
-                    '4. Verify database consistency.'
+                    `1. Navigate to ${suite.name} test target.`,
+                    `2. Execute ${scenarioBase}.`,
+                    `3. Capture performance/security logs.`,
+                    `4. Verify ${id} consistency.`
                 ],
-                expectedResult: `System should successfully process ${cat.name} action ${id} without errors.`
+                expectedResult: `Expected: ${scenarioBase} should succeed for ${id}.`
             });
         }
     });

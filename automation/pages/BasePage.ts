@@ -1,5 +1,5 @@
 import { WebDriver, By, until, WebElement } from 'selenium-webdriver';
-import { config } from '../config/config';
+import { config } from '../config/config.js';
 
 export class BasePage {
     constructor(protected driver: WebDriver) {}

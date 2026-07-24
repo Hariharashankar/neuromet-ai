@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { config } from '../config/config';
+import { config } from '../config/config.js';
 
 export class Logger {
     private static logFile = path.join(config.logDir, `execution_${new Date().toISOString().replace(/:/g, '-')}.log`);

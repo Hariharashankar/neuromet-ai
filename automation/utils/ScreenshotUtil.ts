@@ -1,7 +1,7 @@
 import { WebDriver } from 'selenium-webdriver';
 import fs from 'fs';
 import path from 'path';
-import { config } from '../config/config';
+import { config } from '../config/config.js';
 
 export class ScreenshotUtil {
     static async takeScreenshot(driver: WebDriver, testName: string): Promise<string> {
