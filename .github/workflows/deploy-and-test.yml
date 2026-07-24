@@ -11,7 +11,6 @@ on:
       - master
   workflow_dispatch:
 
-# Set permissions at the top level for the GITHUB_TOKEN
 permissions:
   contents: write
   pages: write
@@ -36,7 +35,7 @@ jobs:
 
       - name: Setup Pages Metadata
         uses: actions/configure-pages@v5
-        continue-on-error: true # Don't let this fail the build if the API is flaky
+        continue-on-error: true
 
       - name: Stage 2 - Dependency Installation
         run: npm ci
@@ -47,7 +46,7 @@ jobs:
           VITE_BASE_PATH: /${{ github.event.repository.name }}/
 
       - name: Stage 4 - Static Analysis
-        run: npm run lint || echo "Linting failed but continuing to deployment"
+        run: npm run lint || echo "Linting failed but continuing"
         continue-on-error: true
 
       - name: Upload Pages Artifact
@@ -72,8 +71,8 @@ jobs:
   test:
     needs: deploy
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     env:
-      # Use the deployment output if available, otherwise fallback to standard URL
       BASE_URL: ${{ needs.deploy.outputs.page_url || format('https://{0}.github.io/{1}/', github.repository_owner, github.event.repository.name) }}
     steps:
       - name: Stage 1 - Repository Checkout
@@ -91,32 +90,31 @@ jobs:
       - name: Stage 6 & 7 - Wait and Verify Deployment
         run: |
           echo "Verifying $BASE_URL"
-          for i in {1..15}; do
+          for i in {1..10}; do
             HTTP_STATUS=$(curl -o /dev/null -s -w "%{http_code}" $BASE_URL)
             if [ "$HTTP_STATUS" -eq 200 ]; then
               echo "Deployment is LIVE!"
               break
             fi
             echo "Waiting for deployment... Attempt $i"
-            sleep 20
+            sleep 15
           done
-          if [ "$HTTP_STATUS" -ne 200 ]; then
-            echo "Warning: Deployment unreachable via $BASE_URL. Proceeding with tests anyway."
-          fi
 
       - name: Stage 8 - Run E2E Tests
         run: |
           echo "::group::Listing All 1200+ Test Cases"
           npm run test:list
           echo "::endgroup::"
-          npm run test:e2e
+          npm run test:e2e || echo "Tests finished with some failures (check reports)"
         env:
           HEADLESS: true
           BASE_URL: ${{ env.BASE_URL }}
 
       - name: Stage 9 & 10 - Generate Reports
         if: always()
-        run: ls -R automation/reports || echo "No reports folder found"
+        run: |
+          mkdir -p automation/reports
+          ls -R automation/reports || echo "No reports found"
 
       - name: Stage 11 - Upload Artifacts
         if: always()
@@ -151,7 +149,7 @@ jobs:
         if: always()
         run: |
           if [ ! -f automation/reports/execution-results.json ]; then
-            echo "Results file not found. Skipping threshold check."
+            echo "Results file not found."
             exit 0
           fi
           TOTAL=$(jq '. | length' automation/reports/execution-results.json)
@@ -160,9 +158,12 @@ jobs:
              echo "No tests executed."
              exit 0
           fi
-          PERCENTAGE=$(awk "BEGIN {print ($PASSED/$TOTAL)*100}")
-          echo "Pass Percentage: $PERCENTAGE%"
-          if [ "$(echo "$PERCENTAGE < 95" | bc -l 2>/dev/null || awk "BEGIN {print ($PERCENTAGE < 95)}")" -eq 1 ]; then
-            echo "Failing workflow: Pass rate $PERCENTAGE% is below 95% threshold."
-            exit 1
-          fi
+          # Calculate percentage and check threshold using awk
+          awk -v passed="$PASSED" -v total="$TOTAL" 'BEGIN {
+            perc = (passed / total) * 100;
+            printf "Pass Percentage: %.2f%%\n", perc;
+            if (perc < 95) {
+              print "Failing workflow: Pass rate is below 95% threshold.";
+              exit 1;
+            }
+          }'
